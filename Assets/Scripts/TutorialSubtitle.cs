@@ -1,14 +1,15 @@
 using System.Collections;
 using UnityEngine;
 
+[RequireComponent(typeof(CanvasGroup))]
 public class TutorialSubtitle : MonoBehaviour
 {
-    public CanvasGroup tutorialCanvasGroup;
-    public TutorialSubtitle nextSubtitle;
-    public float fadeDuration = 1.5f;
-    public float dismissDelay = 1f;
-    public bool dismissOnAnyKey;
-    public KeyCode[] dismissKeys = { KeyCode.W, KeyCode.A, KeyCode.S, KeyCode.D };
+    [SerializeField] CanvasGroup tutorialCanvasGroup;
+    [SerializeField] TutorialSubtitle nextSubtitle;
+    [SerializeField] float fadeDuration = 1.5f;
+    [SerializeField] float dismissDelay = 1f;
+    [SerializeField] bool dismissOnAnyKey;
+    [SerializeField] KeyCode[] dismissKeys;
 
     bool isFading;
     float dismissTime;
@@ -17,9 +18,6 @@ public class TutorialSubtitle : MonoBehaviour
     {
         if (tutorialCanvasGroup == null)
             tutorialCanvasGroup = GetComponent<CanvasGroup>();
-
-        if (tutorialCanvasGroup == null)
-            tutorialCanvasGroup = GetComponentInParent<CanvasGroup>(true);
     }
 
     void Start()
@@ -73,20 +71,11 @@ public class TutorialSubtitle : MonoBehaviour
         if (nextSubtitle != null)
         {
             CanvasGroup nextCanvasGroup = nextSubtitle.tutorialCanvasGroup;
-
             if (nextCanvasGroup == null)
                 nextCanvasGroup = nextSubtitle.GetComponent<CanvasGroup>();
 
-            if (nextCanvasGroup == null)
-                nextCanvasGroup = nextSubtitle.GetComponentInParent<CanvasGroup>(true);
-
             if (nextCanvasGroup != null)
                 nextCanvasGroup.alpha = 1f;
-
-            Canvas nextCanvas = nextSubtitle.GetComponentInParent<Canvas>(true);
-
-            if (nextCanvas != null)
-                nextCanvas.gameObject.SetActive(true);
 
             nextSubtitle.gameObject.SetActive(true);
         }

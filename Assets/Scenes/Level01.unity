@@ -1849,7 +1849,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialSubtitle
   tutorialCanvasGroup: {fileID: 1015132399}
-  nextSubtitle: {fileID: 419641996}
+  nextSubtitle: {fileID: 0}
   fadeDuration: 1.5
   dismissDelay: 1
   dismissOnAnyKey: 0

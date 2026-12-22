@@ -1,9 +1,10 @@
 using UnityEngine;
 
+[RequireComponent(typeof(BoxCollider))]
 public class VoidCubeTrap : MonoBehaviour
 {
-    public CharacterController playerController;
-    public Collider floorCollider;
+    [SerializeField] CharacterController playerController;
+    [SerializeField] Collider floorCollider;
 
     BoxCollider boxCollider;
     bool hasTriggered;
@@ -22,9 +23,6 @@ public class VoidCubeTrap : MonoBehaviour
         if (floorCollider == null)
         {
             GameObject floorObject = GameObject.Find("Maze/Floor");
-            if (floorObject == null)
-                floorObject = GameObject.Find("Floor");
-
             if (floorObject != null)
                 floorCollider = floorObject.GetComponent<Collider>();
         }
