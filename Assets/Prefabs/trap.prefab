@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 187422550568841374}
   - component: {fileID: 5217402344820264408}
   - component: {fileID: 7585853920899438853}
+  - component: {fileID: 3096167113215567486}
   m_Layer: 0
   m_Name: trap
   m_TagString: Untagged
@@ -127,3 +128,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VoidCubeTrap
   playerController: {fileID: 0}
   floorCollider: {fileID: 0}
+--- !u!114 &3096167113215567486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 345245744348656307}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03cdbc616ba7be1418ccb18298cbcae7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DangerSource
+  dangerArea: {fileID: 5217402344820264408}
+  warningDistance: 6
+  fullDangerDistance: 1.5
+  horizontalOnly: 1
