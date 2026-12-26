@@ -3,11 +3,11 @@ using UnityEngine;
 public class FirstPersonArmsPose : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private GameObject armatureRoot;
-    [SerializeField] private AnimationClip poseClip;
+    [SerializeField] GameObject armatureRoot;
+    [SerializeField] AnimationClip poseClip;
 
     [Header("Pose")]
-    [SerializeField, Range(0f, 1f)] private float normalizedTime = 0.5f;
+    [SerializeField, Range(0f, 1f)] float normalizedTime = 0.5f;
 
     public void ApplyPose()
     {
@@ -20,12 +20,12 @@ public class FirstPersonArmsPose : MonoBehaviour
         poseClip.SampleAnimation(armatureRoot, sampleTime);
     }
 
-    private void OnEnable()
+    void OnEnable()
     {
         ApplyPose();
     }
 
-    private void Start()
+    void Start()
     {
         ApplyPose();
     }

@@ -4,41 +4,31 @@ using UnityEngine;
 public class FirstPersonViewSway : MonoBehaviour
 {
     [Header("Viewmodel References")]
-    [SerializeField] private Transform armsRoot;
-    [SerializeField] private Transform lanternRoot;
+    [SerializeField] Transform armsRoot;
+    [SerializeField] Transform lanternRoot;
 
     [Header("Idle Breathing")]
-    [SerializeField, Min(0f)] private float idleBobHeight = 0.005f;
-    [SerializeField, Min(0f)] private float idleSwayDegrees = 0.4f;
-    [SerializeField, Range(0.05f, 1f)] private float idleFrequencyHz = 0.25f;
+    [SerializeField, Min(0f)] float idleBobHeight = 0.005f;
+    [SerializeField, Min(0f)] float idleSwayDegrees = 0.4f;
+    [SerializeField, Range(0.05f, 1f)] float idleFrequencyHz = 0.25f;
 
     [Header("Walking Sway")]
-    [SerializeField, Min(0f)] private float walkBobHeight = 0.01f;
-    [SerializeField, Min(0f)] private float walkSwayDegrees = 0.65f;
-    [SerializeField, Range(0.1f, 4f)] private float walkFrequencyHz = 1.2f;
-    [SerializeField, Min(0.1f)] private float moveSpeedForFullSway = 4f;
-    [SerializeField, Min(0f)] private float moveBlendSpeed = 4f;
+    [SerializeField, Min(0f)] float walkBobHeight = 0.01f;
+    [SerializeField, Min(0f)] float walkSwayDegrees = 0.65f;
+    [SerializeField, Range(0.1f, 4f)] float walkFrequencyHz = 1.2f;
+    [SerializeField, Min(0.1f)] float moveSpeedForFullSway = 4f;
+    [SerializeField, Min(0f)]  float moveBlendSpeed = 4f;
 
-    private Matrix4x4 armsBaseLocal;
-    private Matrix4x4 lanternBaseLocal;
-    private Vector3 inverseCameraScale;
-    private CharacterController characterController;
-    private float walkPhase;
-    private float moveBlend;
-    private bool initialized;
+    Matrix4x4 armsBaseLocal;
+    Matrix4x4 lanternBaseLocal;
+    Vector3 inverseCameraScale;
+    CharacterController characterController;
+    float walkPhase;
+    float moveBlend;
+    bool initialized;
 
-    private void Awake()
+    void Awake()
     {
-        if (armsRoot == null)
-        {
-            armsRoot = transform.Find("FirstPersonArms");
-        }
-
-        if (lanternRoot == null)
-        {
-            lanternRoot = transform.Find("HeldLantern");
-        }
-
         if (armsRoot == null || lanternRoot == null ||
             armsRoot.parent != transform || lanternRoot.parent != transform)
         {
@@ -61,12 +51,12 @@ public class FirstPersonViewSway : MonoBehaviour
         initialized = true;
     }
 
-    private void OnDisable()
+    void OnDisable()
     {
         RestoreBaseTransforms();
     }
 
-    private void LateUpdate()
+    void LateUpdate()
     {
         if (!initialized)
         {
@@ -97,7 +87,7 @@ public class FirstPersonViewSway : MonoBehaviour
         float walkYaw = Mathf.Sin(walkPhase * 2f + 0.2f) * walkSwayDegrees * 0.15f * moveBlend;
         float walkRoll = Mathf.Sin(walkPhase) * walkSwayDegrees * moveBlend;
 
-        Vector3 worldOffset = new Vector3(
+        Vector3 worldOffset = new(
             idleSide + walkSide,
             idleBob + walkBob,
             0f);
@@ -113,7 +103,7 @@ public class FirstPersonViewSway : MonoBehaviour
         ApplyDelta(lanternRoot, lanternBaseLocal, delta);
     }
 
-    private void RestoreBaseTransforms()
+    void RestoreBaseTransforms()
     {
         if (!initialized)
         {
@@ -131,19 +121,18 @@ public class FirstPersonViewSway : MonoBehaviour
         }
     }
 
-    private static Matrix4x4 GetLocalMatrix(Transform target)
+    static Matrix4x4 GetLocalMatrix(Transform target)
     {
         return Matrix4x4.TRS(target.localPosition, target.localRotation, target.localScale);
     }
 
-    private static void ApplyDelta(Transform target, Matrix4x4 baseLocal, Matrix4x4 delta)
+    static void ApplyDelta(Transform target, Matrix4x4 baseLocal, Matrix4x4 delta)
     {
         ApplyLocalMatrix(target, delta * baseLocal);
     }
 
-    private static void ApplyLocalMatrix(Transform target, Matrix4x4 localMatrix)
+    static void ApplyLocalMatrix(Transform target, Matrix4x4 localMatrix)
     {
-        target.localPosition = localMatrix.GetColumn(3);
-        target.localRotation = localMatrix.rotation;
+        target.SetLocalPositionAndRotation(localMatrix.GetColumn(3), localMatrix.rotation);
     }
 }

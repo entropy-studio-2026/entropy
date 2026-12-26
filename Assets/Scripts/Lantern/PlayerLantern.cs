@@ -3,15 +3,15 @@ using UnityEngine;
 public class PlayerLantern : MonoBehaviour
 {
     [Header("State")]
-    [SerializeField] private bool startsHeld = true;
+    [SerializeField] bool startsHeld = true;
 
     [Header("Visuals")]
     [Tooltip("Optional root for the held lantern model and its light.")]
-    [SerializeField] private GameObject heldLanternRoot;
+    [SerializeField] GameObject heldLanternRoot;
 
     public bool IsHeld { get; private set; }
 
-    private void Awake()
+    void Awake()
     {
         SetHeld(startsHeld);
     }

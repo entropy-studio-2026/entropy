@@ -3863,6 +3863,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3096167113215567486, guid: 1b6643a55cea8d743961afe808b483a7, type: 3}
+      propertyPath: warningDistance
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3096167113215567486, guid: 1b6643a55cea8d743961afe808b483a7, type: 3}
+      propertyPath: fullDangerDistance
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6327,6 +6335,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3096167113215567486, guid: 1b6643a55cea8d743961afe808b483a7, type: 3}
+      propertyPath: warningDistance
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3096167113215567486, guid: 1b6643a55cea8d743961afe808b483a7, type: 3}
+      propertyPath: fullDangerDistance
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8319,6 +8335,14 @@ PrefabInstance:
     - target: {fileID: 2677741309770651876, guid: 1b6643a55cea8d743961afe808b483a7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3096167113215567486, guid: 1b6643a55cea8d743961afe808b483a7, type: 3}
+      propertyPath: warningDistance
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3096167113215567486, guid: 1b6643a55cea8d743961afe808b483a7, type: 3}
+      propertyPath: fullDangerDistance
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

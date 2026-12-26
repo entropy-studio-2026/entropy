@@ -1,38 +1,25 @@
 using UnityEngine;
 
+[RequireComponent(typeof(PlayerLantern))]
 public class LanternDangerSensor : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private PlayerLantern lantern;
-    [SerializeField] private DangerVignetteView vignetteView;
-    [SerializeField] private Transform viewOrigin;
+    [SerializeField] PlayerLantern lantern;
+    [SerializeField] DangerVignetteView vignetteView;
+    [SerializeField] Transform viewOrigin;
 
     [Header("Detection")]
     [Tooltip("Colliders in these layers can block line of sight to a danger source.")]
-    [SerializeField] private LayerMask occluderMask = ~0;
-    [SerializeField, Min(0.01f)] private float smoothTime = 0.2f;
+    [SerializeField] LayerMask occluderMask = ~0;
+    [SerializeField, Min(0.01f)] float smoothTime = 0.2f;
 
-    private DangerSource[] dangerSources = new DangerSource[0];
-    private float currentDanger;
-    private float dangerVelocity;
+    DangerSource[] dangerSources = new DangerSource[0];
+    float currentDanger;
+    float dangerVelocity;
 
     public float CurrentDanger => currentDanger;
 
-    private void Awake()
-    {
-        if (lantern == null)
-        {
-            lantern = GetComponent<PlayerLantern>();
-        }
-
-        if (viewOrigin == null)
-        {
-            Camera mainCamera = Camera.main;
-            viewOrigin = mainCamera != null ? mainCamera.transform : transform;
-        }
-    }
-
-    private void Start()
+    void Start()
     {
         if (vignetteView == null)
         {
@@ -56,7 +43,7 @@ public class LanternDangerSensor : MonoBehaviour
         }
     }
 
-    private void Update()
+    void Update()
     {
         float targetDanger = CalculateTargetDanger();
         currentDanger = Mathf.SmoothDamp(
@@ -73,7 +60,7 @@ public class LanternDangerSensor : MonoBehaviour
         }
     }
 
-    private void OnDisable()
+    void OnDisable()
     {
         if (vignetteView != null)
         {
@@ -88,7 +75,7 @@ public class LanternDangerSensor : MonoBehaviour
             FindObjectsSortMode.None);
     }
 
-    private float CalculateTargetDanger()
+    float CalculateTargetDanger()
     {
         if (lantern == null || !lantern.IsHeld || viewOrigin == null)
         {
@@ -98,9 +85,8 @@ public class LanternDangerSensor : MonoBehaviour
         Vector3 origin = viewOrigin.position;
         float bestDanger = 0f;
 
-        for (int i = 0; i < dangerSources.Length; i++)
+        foreach (DangerSource source in dangerSources)
         {
-            DangerSource source = dangerSources[i];
             if (source == null || !source.isActiveAndEnabled)
             {
                 continue;
@@ -112,12 +98,7 @@ public class LanternDangerSensor : MonoBehaviour
             }
 
             float danger = source.EvaluateDanger(distance);
-            if (danger <= bestDanger)
-            {
-                continue;
-            }
-
-            if (HasLineOfSight(origin, point, source))
+            if (danger > bestDanger && HasLineOfSight(origin, point, source))
             {
                 bestDanger = danger;
             }
@@ -126,7 +107,7 @@ public class LanternDangerSensor : MonoBehaviour
         return bestDanger;
     }
 
-    private bool HasLineOfSight(Vector3 origin, Vector3 point, DangerSource source)
+    bool HasLineOfSight(Vector3 origin, Vector3 point, DangerSource source)
     {
         Vector3 delta = point - origin;
         float distance = delta.magnitude;

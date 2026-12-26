@@ -1,21 +1,17 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+[RequireComponent(typeof(Image))]
 public class DangerVignetteView : MonoBehaviour
 {
-    [SerializeField] private Image vignetteImage;
-    [SerializeField, Range(0f, 1f)] private float maxIntensity = 1f;
+    [SerializeField] Image vignetteImage;
+    [SerializeField, Range(0f, 1f)] float maxIntensity = 1f;
 
-    private static readonly int IntensityId = Shader.PropertyToID("_Intensity");
-    private Material materialInstance;
+    static readonly int IntensityId = Shader.PropertyToID("_Intensity");
+    Material materialInstance;
 
-    private void Awake()
+    void Awake()
     {
-        if (vignetteImage == null)
-        {
-            vignetteImage = GetComponent<Image>();
-        }
-
         if (vignetteImage == null)
         {
             Debug.LogWarning("DangerVignetteView: Image reference is missing.", this);
@@ -40,7 +36,7 @@ public class DangerVignetteView : MonoBehaviour
         materialInstance.SetFloat(IntensityId, 0f);
     }
 
-    private void OnDestroy()
+    void OnDestroy()
     {
         if (materialInstance != null)
         {
