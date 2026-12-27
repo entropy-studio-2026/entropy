@@ -2303,6 +2303,7 @@ GameObject:
   - component: {fileID: 580412253}
   - component: {fileID: 580412252}
   - component: {fileID: 580412256}
+  - component: {fileID: 580412257}
   m_Layer: 5
   m_Name: PauseCanvas
   m_TagString: Untagged
@@ -2411,11 +2412,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0ac5cb9b1e90364cbce5546edf08704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
-  pauseCanvas: {fileID: 0}
+  pauseCanvas: {fileID: 580412254}
   returnButton: {fileID: 1101871774}
-  playerControls: {fileID: 0}
-  playerInteraction: {fileID: 0}
-  runningAudio: {fileID: 0}
+  playerControls: {fileID: 829277072263649484}
+  playerInteraction: {fileID: 829277072263649482}
+  runningAudio: {fileID: 530349037}
+  pauseKey: 27
+--- !u!225 &580412257
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 580412251}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &599255429
 GameObject:
   m_ObjectHideFlags: 0
@@ -8739,6 +8753,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a462db90ff548a796c75463d7849b8d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
+--- !u!114 &829277072263649484 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4238507350307900191, guid: 16e5da8e20b493a489dde293214e6117, type: 3}
+  m_PrefabInstance: {fileID: 829277072263649480}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 829277072263649481}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d87cc9287202ebf4b9df3aa530b9b944, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerControls
 --- !u!1 &935166642663751583
 GameObject:
   m_ObjectHideFlags: 0

@@ -2,13 +2,15 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
+[RequireComponent(typeof(Canvas), typeof(CanvasGroup))]
 public class PauseMenu : MonoBehaviour
 {
-    public Canvas pauseCanvas;
-    public Button returnButton;
-    public PlayerControls playerControls;
-    public PlayerInteraction playerInteraction;
-    public RunningAduio runningAudio;
+    [SerializeField] Canvas pauseCanvas;
+    [SerializeField] Button returnButton;
+    [SerializeField] PlayerControls playerControls;
+    [SerializeField] PlayerInteraction playerInteraction;
+    [SerializeField] RunningAduio runningAudio;
+    [SerializeField] KeyCode pauseKey = KeyCode.Escape;
 
     CanvasGroup pauseCanvasGroup;
     bool isPaused;
@@ -16,122 +18,64 @@ public class PauseMenu : MonoBehaviour
 
     void Awake()
     {
-        if (pauseCanvas == null)
-            pauseCanvas = GetComponent<Canvas>();
-
-        if (pauseCanvas == null)
-        {
-            GameObject pauseCanvasObject = GameObject.Find("PauseCanvas");
-            if (pauseCanvasObject != null)
-                pauseCanvas = pauseCanvasObject.GetComponent<Canvas>();
-        }
-
-        if (pauseCanvas == null)
+        if (pauseCanvas == null || returnButton == null)
         {
             enabled = false;
             return;
         }
 
         pauseCanvasGroup = pauseCanvas.GetComponent<CanvasGroup>();
-        if (pauseCanvasGroup == null)
-            pauseCanvasGroup = pauseCanvas.gameObject.AddComponent<CanvasGroup>();
 
-        if (returnButton == null)
-            returnButton = FindReturnButton(pauseCanvas);
+        returnButton.onClick.AddListener(() => SetPaused(false));
 
-        if (returnButton != null)
-            returnButton.onClick.AddListener(ResumeGame);
-
-        if (playerControls == null)
-            playerControls = FindFirstObjectByType<PlayerControls>();
-
-        if (playerInteraction == null)
-            playerInteraction = FindFirstObjectByType<PlayerInteraction>();
-
-        if (runningAudio == null)
-            runningAudio = FindFirstObjectByType<RunningAduio>();
-
-        HidePauseMenu();
-    }
-
-    Button FindReturnButton(Canvas targetCanvas)
-    {
-        Button[] buttons = targetCanvas.GetComponentsInChildren<Button>(true);
-
-        foreach (Button button in buttons)
-        {
-            if (button.name == "BackToGame")
-                return button;
-        }
-
-        return null;
+        SetPauseMenuVisible(false);
     }
 
     void Update()
     {
-        if (!Input.GetKeyDown(KeyCode.Escape))
+        if (!Input.GetKeyDown(pauseKey))
             return;
 
-        if (isPaused)
-            ResumeGame();
+        SetPaused(!isPaused);
+    }
+
+    void SetPaused(bool paused)
+    {
+        if (isPaused == paused)
+            return;
+
+        isPaused = paused;
+        if (paused)
+        {
+            previousTimeScale = Time.timeScale;
+            Time.timeScale = 0f;
+            if (playerControls != null)
+                playerControls.enabled = false;
+        }
         else
-            PauseGame();
-    }
-
-    public void PauseGame()
-    {
-        if (isPaused)
-            return;
-
-        isPaused = true;
-        previousTimeScale = Time.timeScale;
-        Time.timeScale = 0f;
-
-        if (playerControls != null)
-            playerControls.enabled = false;
+        {
+            Time.timeScale = previousTimeScale;
+            if (playerControls != null)
+                StartCoroutine(EnablePlayerControlsAfterFrame());
+        }
 
         if (playerInteraction != null)
-            playerInteraction.enabled = false;
+            playerInteraction.enabled = !paused;
 
         if (runningAudio != null)
-            runningAudio.enabled = false;
+            runningAudio.enabled = !paused;
 
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        Cursor.lockState = paused ? CursorLockMode.None : CursorLockMode.Locked;
+        Cursor.visible = paused;
 
-        pauseCanvasGroup.alpha = 1f;
-        pauseCanvasGroup.interactable = true;
-        pauseCanvasGroup.blocksRaycasts = true;
+        SetPauseMenuVisible(paused);
     }
 
-    public void ResumeGame()
+    void SetPauseMenuVisible(bool visible)
     {
-        if (!isPaused)
-            return;
-
-        isPaused = false;
-        Time.timeScale = previousTimeScale;
-
-        if (playerInteraction != null)
-            playerInteraction.enabled = true;
-
-        if (runningAudio != null)
-            runningAudio.enabled = true;
-
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-
-        HidePauseMenu();
-
-        if (playerControls != null)
-            StartCoroutine(EnablePlayerControlsAfterFrame());
-    }
-
-    void HidePauseMenu()
-    {
-        pauseCanvasGroup.alpha = 0f;
-        pauseCanvasGroup.interactable = false;
-        pauseCanvasGroup.blocksRaycasts = false;
+        pauseCanvasGroup.alpha = visible ? 1f : 0f;
+        pauseCanvasGroup.interactable = visible;
+        pauseCanvasGroup.blocksRaycasts = visible;
     }
 
     IEnumerator EnablePlayerControlsAfterFrame()
