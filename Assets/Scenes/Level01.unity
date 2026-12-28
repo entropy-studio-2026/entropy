@@ -2444,6 +2444,8 @@ MonoBehaviour:
   pauseCanvas: {fileID: 580412254}
   returnButton: {fileID: 1101871774}
   settingsButton: {fileID: 958616879}
+  mainMenuButton: {fileID: 995322510}
+  quitButton: {fileID: 788029406}
   pauseMenuContent: {fileID: 658774234}
   settingsPanel: {fileID: 2089524256}
   playerControls: {fileID: 829277072263649484}
