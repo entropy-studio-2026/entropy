@@ -834,6 +834,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
   startButton: {fileID: 184054635}
+  quitButton: {fileID: 628636390}
 --- !u!1 &970757687
 GameObject:
   m_ObjectHideFlags: 0
