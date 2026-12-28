@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(Canvas), typeof(CanvasGroup))]
@@ -7,6 +8,11 @@ public class PauseMenu : MonoBehaviour
 {
     [SerializeField] Canvas pauseCanvas;
     [SerializeField] Button returnButton;
+    [SerializeField] Button settingsButton;
+    [SerializeField] Button mainMenuButton;
+    [SerializeField] Button quitButton;
+    [SerializeField] GameObject pauseMenuContent;
+    [SerializeField] SettingsPanel settingsPanel;
     [SerializeField] PlayerControls playerControls;
     [SerializeField] PlayerInteraction playerInteraction;
     [SerializeField] RunningAduio runningAudio;
@@ -28,6 +34,13 @@ public class PauseMenu : MonoBehaviour
 
         returnButton.onClick.AddListener(() => SetPaused(false));
 
+        settingsButton.onClick.AddListener(OpenSettings);
+        mainMenuButton.onClick.AddListener(ReturnToMainMenu);
+        quitButton.onClick.AddListener(QuitGame);
+
+        settingsPanel.Closed += OnSettingsClosed;
+        settingsPanel.gameObject.SetActive(false);
+
         SetPauseMenuVisible(false);
     }
 
@@ -35,6 +48,12 @@ public class PauseMenu : MonoBehaviour
     {
         if (!Input.GetKeyDown(pauseKey))
             return;
+
+        if (isPaused && settingsPanel.gameObject.activeSelf)
+        {
+            settingsPanel.Back();
+            return;
+        }
 
         SetPaused(!isPaused);
     }
@@ -82,5 +101,34 @@ public class PauseMenu : MonoBehaviour
     {
         yield return null;
         playerControls.enabled = true;
+    }
+
+    void OpenSettings()
+    {
+        pauseMenuContent.SetActive(false);
+        settingsPanel.gameObject.SetActive(true);
+    }
+
+    void OnSettingsClosed()
+    {
+        pauseMenuContent.SetActive(true);
+    }
+
+    void ReturnToMainMenu()
+    {
+        Time.timeScale = 1f;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        SceneManager.LoadScene("MainMenu");
+    }
+
+    void QuitGame()
+    {
+        Application.Quit();
+    }
+
+    void OnDestroy()
+    {
+        settingsPanel.Closed -= OnSettingsClosed;
     }
 }
