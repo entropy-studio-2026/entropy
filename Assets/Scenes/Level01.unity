@@ -2768,7 +2768,6 @@ MonoBehaviour:
   - {fileID: 34521897}
   puzzleDoor: {fileID: 270200446}
   solvedAudio: {fileID: 630204062}
-  solvedClip: {fileID: 8300000, guid: aed0ecf3ce66ba74b8cb4e301b0969c0, type: 3}
 --- !u!4 &630204061
 Transform:
   m_ObjectHideFlags: 0
@@ -2795,7 +2794,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: aed0ecf3ce66ba74b8cb4e301b0969c0, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1

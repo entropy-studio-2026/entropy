@@ -7,7 +7,6 @@ public class LeverPuzzle : MonoBehaviour
 
     [Header("Audio")]
     [SerializeField] AudioSource solvedAudio;
-    [SerializeField] AudioClip solvedClip;
 
     int nextIndex;
     bool isConfigured;
@@ -72,8 +71,7 @@ public class LeverPuzzle : MonoBehaviour
         if (nextIndex == correctOrder.Length)
         {
             IsSolved = true;
-            if (solvedAudio != null && solvedClip != null)
-                solvedAudio.PlayOneShot(solvedClip);
+            solvedAudio.Play();
             player.ShowMessage("谜题已完成");
             puzzleDoor.Open();
         }

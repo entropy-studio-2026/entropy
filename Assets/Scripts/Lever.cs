@@ -9,7 +9,6 @@ public class Lever : Interactable
 
     [Header("Audio")]
     [SerializeField] AudioSource pullAudio;
-    [SerializeField] AudioClip pullClip;
 
     Quaternion initialRotation;
     bool isPulled;
@@ -30,8 +29,7 @@ public class Lever : Interactable
         if (!CanInteract)
             return;
 
-        if (pullAudio != null && pullClip != null)
-            pullAudio.PlayOneShot(pullClip);
+        pullAudio.Play();
 
         puzzle.TryPull(this, player);
     }
