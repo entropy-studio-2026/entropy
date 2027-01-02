@@ -14,19 +14,22 @@ public class TutorialSubtitle : MonoBehaviour
     bool isFading;
     float dismissTime;
 
-    void Awake()
+    protected void Awake()
     {
         if (tutorialCanvasGroup == null)
             tutorialCanvasGroup = GetComponent<CanvasGroup>();
     }
 
-    void Start()
+    protected void Start()
     {
         dismissTime = Time.unscaledTime + dismissDelay;
     }
 
-    void Update()
+    protected void Update()
     {
+        if (TryInstantDismiss())
+            return;
+
         if (isFading || Time.unscaledTime < dismissTime)
             return;
 
@@ -37,6 +40,9 @@ public class TutorialSubtitle : MonoBehaviour
             return;
         }
 
+        if (dismissKeys == null)
+            return;
+
         foreach (KeyCode key in dismissKeys)
         {
             if (Input.GetKeyDown(key))
@@ -45,6 +51,19 @@ public class TutorialSubtitle : MonoBehaviour
                 return;
             }
         }
+    }
+
+    protected virtual bool TryInstantDismiss()
+    {
+        return false;
+    }
+
+    protected void DismissImmediately()
+    {
+        if (tutorialCanvasGroup != null)
+            tutorialCanvasGroup.alpha = 0f;
+
+        gameObject.SetActive(false);
     }
 
     void StartFade()
